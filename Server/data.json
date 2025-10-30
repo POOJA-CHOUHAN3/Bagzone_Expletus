@@ -1,0 +1,46 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Leather Bag",
+      "type": "leather",
+      "price": 2500,
+      "description": "Premium leather shoulder bag"
+    },
+    {
+      "id": 2,
+      "name": "School Backpack",
+      "type": "nylon",
+      "price": 1200,
+      "description": "Durable nylon backpack for students"
+    },
+    {
+      "id": 5,
+      "name": "Gym Bag",
+      "type": "polyester",
+      "price": 900,
+      "description": "Lightweight polyester gym bag with side pockets"
+    },
+    {
+      "id": 6,
+      "name": "Travel Duffel",
+      "type": "jute",
+      "price": 9800,
+      "description": "Eco-friendly jute duffel for short travels"
+    },
+    {
+      "id": 7,
+      "name": "Kids Boy Trolley",
+      "type": "polyester",
+      "price": 1800,
+      "description": "Spacious duffel for Travel "
+    },
+    {
+      "id": 9,
+      "name": "Kids Trolley",
+      "type": "polyester",
+      "price": 1800,
+      "description": "Spacious duffel for Travel "
+    }
+  ]
+}
