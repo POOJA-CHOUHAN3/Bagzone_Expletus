@@ -4,7 +4,7 @@
       "id": 1,
       "name": "Leather Bag",
       "type": "leather",
-      "price": 2500,
+      "price": 2400,
       "description": "Premium leather shoulder bag"
     },
     {
@@ -25,7 +25,7 @@
       "id": 6,
       "name": "Travel Duffel",
       "type": "jute",
-      "price": 9800,
+      "price": 800,
       "description": "Eco-friendly jute duffel for short travels"
     },
     {
@@ -41,6 +41,20 @@
       "type": "polyester",
       "price": 1800,
       "description": "Spacious duffel for Travel "
+    },
+    {
+      "id": 11,
+      "name": "Leather Bag",
+      "type": "leather",
+      "price": 3000,
+      "description": "Premium leather shoulder bag"
+    },
+    {
+      "id": 12,
+      "name": "Leather Market Bag",
+      "type": "leather",
+      "price": 2500,
+      "description": "Premium leather shoulder bag"
     }
   ]
 }

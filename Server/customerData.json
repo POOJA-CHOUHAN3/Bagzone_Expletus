@@ -1,0 +1,36 @@
+{
+  "customers": [
+    {
+      "id": 2,
+      "fname": "Raj",
+      "lname": "Chouhan",
+      "mobile": "1287429",
+      "email": "raj03@gmail.com",
+      "address": "Burhanpur"
+    },
+    {
+      "id": 3,
+      "fname": "Pooja",
+      "lname": "Chouhan",
+      "mobile": "1287635429",
+      "email": "pooja2020@gmail.com",
+      "address": "burrrr"
+    },
+    {
+      "id": 4,
+      "fname": "Rajshree",
+      "lname": "Chouhan",
+      "mobile": "128763429",
+      "email": "rajshree1203@gmail.com",
+      "address": "Burhanpur"
+    },
+    {
+      "id": 5,
+      "fname": "Rajshree",
+      "lname": "Chouhan",
+      "mobile": "1287429",
+      "email": "rajshree03@gmail.com",
+      "address": "Burhanpur"
+    }
+  ]
+}

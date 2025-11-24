@@ -1,0 +1,46 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "rajshree",
+      "email": "rajshree03@gmail.com",
+      "password": "rajshree1203"
+    },
+    {
+      "id": 2,
+      "username": "pooja",
+      "email": "pooja8@gmail.com",
+      "password": "pooja9876"
+    },
+    {
+      "id": 3,
+      "username": "pooja",
+      "email": "pooja89@gmail.com",
+      "password": "pooja9876"
+    },
+    {
+      "id": 4,
+      "username": "priya",
+      "email": "priya89@gmail.com",
+      "password": "pooja9876"
+    },
+    {
+      "id": 5,
+      "username": "Shiv",
+      "email": "shiv8@gmail.com",
+      "password": "shiv9876"
+    },
+    {
+      "id": 6,
+      "username": "Shivani",
+      "email": "shivani03@gmail.com",
+      "password": "shiv0304"
+    },
+    {
+      "id": 7,
+      "username": "Shiva",
+      "email": "shiva03@gmail.com",
+      "password": "shiva9876"
+    }
+  ]
+}
