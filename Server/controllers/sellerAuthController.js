@@ -4,25 +4,6 @@ require("dotenv").config();
 const Seller = require("../models/seller.model");
 const {GenerateTokenAndSetCookieSeller} = require("../utils/generateJwtTokenSetCookies");
 
-// Cookie Options  this code and generate jwt tiken we need to store in util/generateTokenAndSetIntoCookies
-// const cookieOptions = {
-//   httpOnly: true,
-//   secure: process.env.NODE_ENV === "production",
-//   sameSite: "Strict",
-//   maxAge: 24 * 60 * 60 * 1000, // 1 day
-// };
-
-// // Generate JWT Token
-// const generateToken = (seller) => {
-//   return jwt.sign(
-//     {
-//       id: seller._id,
-//       role: seller.role,
-//     },
-//     process.env.JWT_SECRET,
-//     { expiresIn: "1d" }
-//   );
-// };
 
 //     REGISTER SELLER
 exports.registerSeller = async (req, res) => {
