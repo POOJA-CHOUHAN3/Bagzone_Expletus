@@ -1,94 +1,333 @@
-const mongoose = require("mongoose");
-
-const ProductSchema = new mongoose.Schema(
-  {
-    name: { type: String, required: true },
-    type: { type: String, required: true },
-    price: { type: Number, required: true },
-    description: { type: String, required: true },
-
-    createdBy: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Seller",
-      required: true,
-    },
-  },
-  { timestamps: true }
-);
-
-const Product = mongoose.model("Product", ProductSchema);
-module.exports = Product;
-
 // const mongoose = require("mongoose");
 
-// const ProductSchema = new mongoose.Schema(
+// const productSchema = new mongoose.Schema(
 //   {
-//     // Basic product info
-//     name: { type: String, required: true, trim: true },
-//     type: { type: String, required: true }, // category or type
-//     brand: { type: String, required: true },
-
-//     // E-commerce essential fields
-//     price: { type: Number, required: true },
-//     mrp: { type: Number }, // Original price before discount
-//     discount: { type: Number, default: 0 }, // % discount
-
-//     description: { type: String, required: true },
-//     shortDescription: { type: String },
-
-//     // Images
-//     images: [
-//       {
-//         url: { type: String, required: true },
-//       }
-//     ],
-
-//     // Stock management
-//     stock: { type: Number, default: 0 },
-//     inStock: { type: Boolean, default: true },
-
-//     // Variants (useful for bags, fashion items, accessories)
-//     colors: [String],
-//     sizes: [String], // XS, S, M, L, XL etc
-
-//     // Category mapping
-//     category: { type: String, required: true },
-//     subCategory: { type: String },
-
-//     // Rating system
-//     rating: { type: Number, default: 0 },
-//     numReviews: { type: Number, default: 0 },
-
-    
-
-//     // Product status
-//     status: {
-//       type: String,
-//       enum: ["active", "inactive", "out of stock"],
-//       default: "active",
-//     },
-
-//     // Technical details / full specifications
-//     specifications: {
-//       material: String,
-//       weight: String,
-//       dimensions: String,
-//       warranty: String,
-//       otherDetails: String,
-//     },
-
-//     // Seller reference
-//     createdBy: {
+//     name: String,
+//     price: Number,
+//     stock: Number,
+//     category: String,
+//     description: String,
+//     sellerId: {
 //       type: mongoose.Schema.Types.ObjectId,
 //       ref: "Seller",
-//       required: true
 //     },
-
 //   },
 //   { timestamps: true }
 // );
 
-// module.exports = mongoose.model("Product", ProductSchema);
+// module.exports = mongoose.model("Product", productSchema);
+
+// const mongoose = require("mongoose");
+// const slugify = require("slugify");
+
+// const productSchema = new mongoose.Schema(
+//   {
+//     name: { type: String, required: true, trim: true },
+//     slug: { type: String, unique: true },
+//     description: { type: String, trim: true },
+
+//     // ----------------------------
+//     // Pricing
+//     // ----------------------------
+//     mrp: { type: Number, required: true },
+//     discount: { type: Number, default: 0 }, // percentage 0-100
+//     price: { type: Number, required: true }, // auto-calculated
+
+//     // ----------------------------
+//     // Stock & availability
+//     // ----------------------------
+//     stock: { type: Number, default: 0 },
+//     isActive: { type: Boolean, default: true },
+
+//     images: [{ type: String }],
+
+//     category: { type: mongoose.Schema.Types.ObjectId, ref: "Category", required: true },
+//     brand: { type: mongoose.Schema.Types.ObjectId, ref: "Brand", required: true },
+//     material: { type: mongoose.Schema.Types.ObjectId, ref: "Material" },
+
+//     createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "Admin", required: true },
+
+//     // ----------------------------
+//     // Approval System
+//     // ----------------------------
+//     approvalStatus: {
+//       type: String,
+//       enum: ["PENDING", "APPROVED", "REJECTED"],
+//       default: "PENDING",
+//     },
+//     approvedBy: { type: mongoose.Schema.Types.ObjectId, ref: "Admin", default: null },
+//     rejectedBy: { type: mongoose.Schema.Types.ObjectId, ref: "Admin", default: null },
+//     rejectionReason: { type: String, default: null },
+//   },
+//   { timestamps: true }
+// );
+
+// // Auto-generate slug
+// productSchema.pre("save", function (next) {
+//   if (this.isModified("name")) {
+//     this.slug = slugify(this.name, { lower: true, strict: true });
+//   }
+
+//   // Auto-calculate price
+//   if (this.mrp && this.discount >= 0) {
+//     this.price = this.mrp - (this.mrp * this.discount) / 100;
+//   }
+
+//   next();
+// });
+
+// module.exports = mongoose.model("Product", productSchema);
 
 
 
+
+
+// const mongoose = require("mongoose");
+// const slugify = require("slugify");
+
+// const productSchema = new mongoose.Schema(
+//   {
+//     // ----------------------------
+//     // BASIC INFO
+//     // ----------------------------
+//     name: {
+//       type: String,
+//       required: true,
+//       trim: true
+//     },
+//     slug: {
+//       type: String,
+//       unique: true
+//     },
+//     description: {
+//       type: String,
+//       trim: true
+//     },
+
+//     // ----------------------------
+//     // PRICING
+//     // ----------------------------
+//     mrp: {
+//       type: Number,
+//       required: true
+//     },
+//     discount: {
+//       type: Number,
+//       default: 0 // %
+//     },
+//     price: {
+//       type: Number
+//     },
+
+//     // ----------------------------
+//     // STOCK
+//     // ----------------------------
+//     stock: {
+//       type: Number,
+//       default: 0
+//     },
+//     isActive: {
+//       type: Boolean,
+//       default: true
+//     },
+
+//     // ----------------------------
+//     // MEDIA
+//     // ----------------------------
+//     images: [
+//       {
+//         type: String
+//       }
+//     ],
+
+//     // ----------------------------
+//     // RELATIONS
+//     // ----------------------------
+//     category: {
+//       type: mongoose.Schema.Types.ObjectId,
+//       ref: "Category",
+//       required: true
+//     },
+//     brand: {
+//       type: mongoose.Schema.Types.ObjectId,
+//       ref: "Brand",
+//       required: true
+//     },
+//     material: {
+//       type: mongoose.Schema.Types.ObjectId,
+//       ref: "Material"
+//     },
+
+//     // ----------------------------
+//     // WHO CREATED PRODUCT
+//     // ----------------------------
+//     createdByRole: {
+//       type: String,
+//       enum: ["ADMIN", "SELLER"],
+//       required: true
+//     },
+
+//     seller: {
+//       type: mongoose.Schema.Types.ObjectId,
+//       ref: "Seller",
+//       default: null
+//     },
+
+//     admin: {
+//       type: mongoose.Schema.Types.ObjectId,
+//       ref: "Admin",
+//       default: null
+//     },
+
+//     // ----------------------------
+//     // APPROVAL SYSTEM
+//     // ----------------------------
+//     approvalStatus: {
+//       type: String,
+//       enum: ["PENDING", "APPROVED", "REJECTED"],
+//       default: "PENDING"
+//     },
+
+//     approvedBy: {
+//       type: mongoose.Schema.Types.ObjectId,
+//       ref: "Admin",
+//       default: null
+//     },
+
+//     rejectedBy: {
+//       type: mongoose.Schema.Types.ObjectId,
+//       ref: "Admin",
+//       default: null
+//     },
+
+//     rejectionReason: {
+//       type: String,
+//       default: null
+//     }
+//   },
+//   { timestamps: true }
+// );
+
+// // ------------------------------------
+// // PRE SAVE HOOKS
+// // ------------------------------------
+// productSchema.pre("save", function (next) {
+//   // Slug generate
+//   if (this.isModified("name")) {
+//     this.slug = slugify(this.name, { lower: true, strict: true });
+//   }
+
+//   // Price calculate
+//   this.price = this.mrp - (this.mrp * this.discount) / 100;
+
+//   // Admin products auto-approve
+//   if (this.createdByRole === "ADMIN") {
+//     this.approvalStatus = "APPROVED";
+//   }
+
+//   next();
+// });
+
+// module.exports = mongoose.model("Product", productSchema);
+
+
+const mongoose = require("mongoose");
+const slugify = require("slugify");
+
+const productSchema = new mongoose.Schema(
+  {
+    // BASIC INFO
+    name: { type: String, required: true, trim: true },
+    slug: { type: String, unique: true },
+    description: { type: String, trim: true },
+
+    // PRICING
+    mrp: { type: Number, required: true },
+    discount: { type: Number, default: 0 },
+    price: { type: Number },
+
+    // STOCK
+    stock: { type: Number, default: 0 },
+    isActive: { type: Boolean, default: true },
+
+    // MEDIA
+    images: [{ type: String }],
+
+    // RELATIONS
+    category: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Category",
+      required: true,
+    },
+    brand: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Brand",
+      required: true,
+    },
+    material: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Material",
+      required: true,
+    },
+
+    // WHO CREATED
+    createdByRole: {
+      type: String,
+      enum: ["ADMIN", "SELLER"],
+      required: true,
+    },
+
+    seller: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Seller",
+      default: null,
+    },
+
+    admin: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Admin",
+      default: null,
+    },
+
+    // APPROVAL SYSTEM
+    approvalStatus: {
+      type: String,
+      enum: ["PENDING", "APPROVED", "REJECTED"],
+      default: "PENDING",
+    },
+
+    approvedBy: { type: mongoose.Schema.Types.ObjectId, ref: "Admin" },
+    rejectedBy: { type: mongoose.Schema.Types.ObjectId, ref: "Admin" },
+    rejectionReason: { type: String, default: null },
+  },
+  { timestamps: true }
+);
+
+// ------------------------------------
+// PRE SAVE HOOK
+// ------------------------------------
+productSchema.pre("save", async function (next) {
+  // UNIQUE SLUG
+  if (this.isModified("name")) {
+    let baseSlug = slugify(this.name, { lower: true, strict: true });
+    let slug = baseSlug;
+    let count = 1;
+
+    while (await mongoose.models.Product.findOne({ slug })) {
+      slug = `${baseSlug}-${count++}`;
+    }
+    this.slug = slug;
+  }
+
+  // PRICE CALCULATION
+  this.price = this.mrp - (this.mrp * this.discount) / 100;
+
+  // ADMIN AUTO APPROVAL
+  if (this.createdByRole === "ADMIN") {
+    this.approvalStatus = "APPROVED";
+  }
+
+  next();
+});
+
+module.exports = mongoose.model("Product", productSchema);

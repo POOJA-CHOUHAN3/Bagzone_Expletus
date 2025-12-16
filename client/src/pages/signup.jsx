@@ -1,176 +1,11 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+// import { useState } from "react";
+// import axios from "axios";
+// import Cookies from "js-cookie";
+// import { Link, useNavigate } from "react-router-dom";
 
-const Signup = () => {
-  const navigate = useNavigate();
-  const [formData, setFormData] = useState({
-    fname: "",
-    lname: "",
-    mobile: "",
-    email: "",
-    password: "",
-    address: "",
-  });
-
-  const [message, setMessage] = useState("");
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSignup = async (e) => {
-    e.preventDefault();
-
-    try {
-      const res = await fetch("http://localhost:5000/customers", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        setMessage("❌ " + data.message);
-        return;
-      }
-
-      setMessage("✅ Registered Successfully!");
-      setTimeout(() => navigate("/login"), 1500);
-    } catch (error) {
-      setMessage("❌ Backend not responding");
-    }
-  };
-
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#f5e9dc] to-[#e0c9b7] px-4">
-      <div
-        className="w-full max-w-lg bg-white/60 backdrop-blur-xl shadow-2xl 
-        p-10 rounded-3xl border border-white/40"
-      >
-        <h2 className="text-4xl font-extrabold text-center text-[#6d4c41] drop-shadow-sm">
-          Create Your Account
-        </h2>
-        <p className="text-center text-sm text-[#5d4037] mt-2 mb-6">
-          Join BagZon • Shop Premium Bags ✨
-        </p>
-
-        <form onSubmit={handleSignup} className="space-y-4">
-          {/* Two-column inputs */}
-          <div className="grid grid-cols-2 gap-3">
-            <input
-              type="text"
-              name="fname"
-              placeholder="First Name"
-              value={formData.fname}
-              onChange={handleChange}
-              className="input-style"
-            />
-
-            <input
-              type="text"
-              name="lname"
-              placeholder="Last Name"
-              value={formData.lname}
-              onChange={handleChange}
-              className="input-style"
-            />
-          </div>
-
-          <input
-            type="text"
-            name="mobile"
-            placeholder="Mobile Number"
-            value={formData.mobile}
-            onChange={handleChange}
-            className="input-style"
-          />
-
-          <input
-            type="email"
-            name="email"
-            placeholder="Email Address"
-            value={formData.email}
-            onChange={handleChange}
-            className="input-style"
-          />
-
-          <input
-            type="password"
-            name="password"
-            placeholder="Create Password"
-            value={formData.password}
-            onChange={handleChange}
-            className="input-style"
-          />
-
-          <textarea
-            name="address"
-            rows="2"
-            placeholder="Full Address"
-            value={formData.address}
-            onChange={handleChange}
-            className="input-style resize-none"
-          ></textarea>
-
-          {/* Button */}
-          <button
-            type="submit"
-            className="w-full py-3 text-white text-lg font-semibold 
-            bg-gradient-to-r from-[#753821] to-[#6d4c41] rounded-xl
-            hover:shadow-xl transition-all duration-300 hover:scale-[1.02]"
-          >
-            Create Account
-          </button>
-
-          {/* Message */}
-          {message && (
-            <p className="text-center mt-3 font-medium text-[#4e342e]">
-              {message}
-            </p>
-          )}
-        </form>
-
-        <p className="text-center text-sm text-[#4e342e] mt-5">
-          Already have an account?{" "}
-          <span
-            onClick={() => navigate("/login")}
-            className="text-[#6d4c41] font-semibold cursor-pointer hover:underline"
-          >
-            Login
-          </span>
-        </p>
-      </div>
-
-      {/* Tailwind custom input style */}
-      <style>{`
-        .input-style {
-          width: 100%;
-          padding: 12px;
-          border-radius: 12px;
-          border: 1px solid #d7ccc8;
-          background: #ffffffaa;
-          backdrop-filter: blur(4px);
-          outline: none;
-          transition: all 0.2s ease;
-        }
-        .input-style:focus {
-          border-color: #8d6e63;
-          box-shadow: 0 0 5px #8d6e6370;
-        }
-      `}</style>
-    </div>
-  );
-};
-
-export default Signup;
-
-
-// import React, { useState } from 'react';
-// import { useNavigate } from 'react-router-dom';
-
-// const Signup = () => {
+// export default function SignupPage() {
 //   const navigate = useNavigate();
+
 //   const [formData, setFormData] = useState({
 //     fname: "",
 //     lname: "",
@@ -180,169 +15,243 @@ export default Signup;
 //     address: "",
 //   });
 
-//   const [message, setMessage] = useState("");
-
 //   const handleChange = (e) => {
 //     setFormData({ ...formData, [e.target.name]: e.target.value });
 //   };
 
-//   const handleSignup = async (e) => {
+//   const handleSubmit = async (e) => {
 //     e.preventDefault();
 
 //     try {
-//       const res = await fetch("http://localhost:5000/customers", {
-//         method: "POST",
-//         headers: { "Content-Type": "application/json" },
-//         body: JSON.stringify(formData),
+//       const res = await axios.post(
+//         "http://localhost:5000/auth/register",
+//         formData
+//       );
+
+//       alert("Registration Successful!");
+
+//       // ⭐ Save token into cookies (Frontend)
+//       Cookies.set("token", res.data.token, {
+//         expires: 7,
+//         secure: true,
+//         sameSite: "strict",
 //       });
 
-//       const data = await res.json();
-
-//       if (!res.ok) {
-//         setMessage("❌ " + data.message);
-//         return;
-//       }
-
-//       setMessage("✅ Registered Successfully!");
-//       setTimeout(() => navigate("/login"), 1500);
-
+//       navigate("/login");
 //     } catch (error) {
-//       setMessage("❌ Backend not responding");
+//       alert(error.response?.data?.message || "Registration Failed");
 //     }
 //   };
 
 //   return (
-//     <div className="min-h-screen flex items-center justify-center bg-[#f5e9dc] px-4">
-//       <div className="w-full max-w-md bg-white shadow-lg rounded-2xl p-8">
-//         <h2 className="text-3xl font-bold text-center mb-6">Create Account</h2>
+//     <div className="min-h-screen flex items-center justify-center bg-[#f3e8da] px-3">
 
-//         <form className="space-y-3" onSubmit={handleSignup}>
-//           <input type="text" name="fname" placeholder="First Name" value={formData.fname} onChange={handleChange} className="input" />
-//           <input type="text" name="lname" placeholder="Last Name" value={formData.lname} onChange={handleChange} className="input" />
-//           <input type="text" name="mobile" placeholder="Mobile (10 digits)" value={formData.mobile} onChange={handleChange} className="input" />
-//           <input type="email" name="email" placeholder="Email (Gmail only)" value={formData.email} onChange={handleChange} className="input" />
-//           <input type="password" name="password" placeholder="Password (min 8 chars)" value={formData.password} onChange={handleChange} className="input" />
-//           <input type="text" name="address" placeholder="Address" value={formData.address} onChange={handleChange} className="input" />
+//       <div className="w-full max-w-sm bg-white/95 backdrop-blur-lg shadow-xl rounded-2xl p-8">
 
-//           <button type="submit" className="w-full bg-[#8d6e63] text-white py-3 rounded-lg">
-//             Sign Up
-//           </button>
-
-//           {message && <p className="text-center mt-3">{message}</p>}
-//         </form>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default Signup;
-
-
-// import React, { useState } from 'react';
-// import { useNavigate } from 'react-router-dom';
-
-// const Signup = () => {
-//   const navigate = useNavigate();
-//   const [formData, setFormData] = useState({
-//     name: '',
-//     email: '',
-//     password: '',
-//   });
-//   const [message, setMessage] = useState('');
-
-//   const handleChange = (e) => {
-//     setFormData({ ...formData, [e.target.name]: e.target.value });
-//   };
-
-//   const handleSignup = (e) => {
-//     e.preventDefault();
-
-//     const { name, email, password } = formData;
-
-//     if (!name || !email || !password) {
-//       setMessage('⚠️ All fields are required');
-//       return;
-//     }
-
-//     const users = JSON.parse(localStorage.getItem('users')) || [];
-//     const userExists = users.find((user) => user.email === email);
-
-//     if (userExists) {
-//       setMessage('User already exists. Please login.');
-//       return;
-//     }
-
-//     users.push({ name, email, password });
-//     localStorage.setItem('users', JSON.stringify(users));
-//     setMessage('✅ Signup successful! You can now login.');
-
-//     setFormData({ name: '', email: '', password: '' });
-
-//     setTimeout(() => navigate('/login'), 1500);
-//   };
-
-//   return (
-//     <div className="min-h-screen flex items-center justify-center bg-[#f5e9dc] px-4">
-//       <div className="w-full max-w-md bg-white/90 backdrop-blur-sm shadow-lg rounded-2xl p-8 border border-[#e6d3c3]">
-//         <h2 className="text-3xl font-bold text-center text-[#6d4c41] mb-6">
-//           Create Account
+//         <h2 className="text-2xl font-bold text-center text-[#6b4f3f] mb-6">
+//           Create Your Bagzon Account
 //         </h2>
-//         <p className="text-center text-sm text-[#8d6e63] mb-6">
-//           Join the BagZon family and explore our latest collections ✨
-//         </p>
 
-//         <form className="space-y-4" onSubmit={handleSignup}>
-//           <input
-//             type="text"
-//             name="name"
-//             placeholder="Full Name"
-//             value={formData.name}
-//             onChange={handleChange}
-//             className="w-full p-3 border border-[#d7ccc8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8d6e63] placeholder-[#a1887f]"
-//           />
-//           <input
-//             type="email"
-//             name="email"
-//             placeholder="Email"
-//             value={formData.email}
-//             onChange={handleChange}
-//             className="w-full p-3 border border-[#d7ccc8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8d6e63] placeholder-[#a1887f]"
-//           />
-//           <input
-//             type="password"
-//             name="password"
-//             placeholder="Password"
-//             value={formData.password}
-//             onChange={handleChange}
-//             className="w-full p-3 border border-[#d7ccc8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8d6e63] placeholder-[#a1887f]"
-//           />
+//         <form onSubmit={handleSubmit} className="space-y-4">
 
-//           <button
-//             type="submit"
-//             className="w-full bg-[#8d6e63] text-white py-3 rounded-lg font-medium hover:bg-[#6d4c41] transition duration-200 shadow-sm"
-//           >
-//             Sign Up
+//           <input type="text" name="fname" placeholder="First Name"
+//             value={formData.fname} onChange={handleChange} required className="w-full p-3 border rounded" />
+
+//           <input type="text" name="lname" placeholder="Last Name"
+//             value={formData.lname} onChange={handleChange} required className="w-full p-3 border rounded" />
+
+//           <input type="tel" name="mobile" placeholder="Mobile"
+//             value={formData.mobile} onChange={handleChange} required className="w-full p-3 border rounded" />
+
+//           <input type="email" name="email" placeholder="Email"
+//             value={formData.email} onChange={handleChange} required className="w-full p-3 border rounded" />
+
+//           <input type="password" name="password" placeholder="Password"
+//             value={formData.password} onChange={handleChange} required className="w-full p-3 border rounded" />
+
+//           <input type="text" name="address" placeholder="Address"
+//             value={formData.address} onChange={handleChange} required className="w-full p-3 border rounded" />
+
+//           <button type="submit" className="w-full bg-brown-500 text-yellow py-3 rounded">
+//             Create Account
 //           </button>
 
-//           {message && (
-//             <p className="text-center text-sm mt-3 text-[#5d4037] font-medium">
-//               {message}
-//             </p>
-//           )}
 //         </form>
 
-//         <p className="text-center text-sm text-[#5d4037] mt-6">
-//           Already have an account?{' '}
-//           <span
-//             onClick={() => navigate('/login')}
-//             className="text-[#8d6e63] font-semibold cursor-pointer hover:underline"
-//           >
-//             Login
-//           </span>
+//         <p className="text-center mt-4 text-sm">
+//           Already have an account? <Link to="/login">Login here</Link>
 //         </p>
+
 //       </div>
 //     </div>
 //   );
-// };
+// }
 
-// export default Signup;
+
+
+import { useState } from "react";
+import axios from "axios";
+import { Link, useNavigate } from "react-router-dom";
+
+export default function SignupPage() {
+  const navigate = useNavigate();
+
+  const [formData, setFormData] = useState({
+    fname: "",
+    lname: "",
+    mobile: "",
+    email: "",
+    password: "",
+    address: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!/^[6-9]\d{9}$/.test(formData.mobile)) {
+      alert("Enter valid 10 digit mobile number");
+      return;
+    }
+
+    try {
+      const res = await axios.post(
+        "http://localhost:5000/auth/register",
+        formData
+      );
+
+      alert("Registration Successful!");
+
+      
+      // redirect to login page
+      navigate("/login");
+
+    } catch (error) {
+      alert(error.response?.data?.message || "Registration Failed!");
+      console.log(error);
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-[#f3e8da] px-3">
+
+      <div className="w-full max-w-sm bg-white/95 backdrop-blur-lg shadow-xl rounded-2xl p-8 border border-[#c8b6a6]">
+
+        <h2 className="text-2xl font-bold text-center text-[#6b4f3f] mb-6 tracking-wide">
+          Create Your Bagzon Account
+        </h2>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+
+          {/* FIRST NAME */}
+          <div>
+            <label className="text-xs font-semibold text-[#5b4539]">First Name</label>
+            <input
+              type="text"
+              name="fname"
+              value={formData.fname}
+              onChange={handleChange}
+              className="w-full mt-1 p-3 bg-[#f7efe7] border border-[#d9c5b8] rounded-lg shadow-sm focus:ring-2 focus:ring-[#b08968] text-sm"
+              placeholder="Enter first name"
+              required
+            />
+          </div>
+
+          {/* LAST NAME */}
+          <div>
+            <label className="text-xs font-semibold text-[#5b4539]">Last Name</label>
+            <input
+              type="text"
+              name="lname"
+              value={formData.lname}
+              onChange={handleChange}
+              className="w-full mt-1 p-3 bg-[#f7efe7] border border-[#d9c5b8] rounded-lg shadow-sm focus:ring-2 focus:ring-[#b08968] text-sm"
+              placeholder="Enter last name"
+              required
+            />
+          </div>
+
+          {/* MOBILE */}
+          <div>
+            <label className="text-xs font-semibold text-[#5b4539]">Mobile Number</label>
+            <input
+              type="tel"
+              name="mobile"
+              value={formData.mobile}
+              onChange={handleChange}
+              className="w-full mt-1 p-3 bg-[#f7efe7] border border-[#d9c5b8] rounded-lg shadow-sm focus:ring-2 focus:ring-[#b08968] text-sm"
+              placeholder="Enter mobile number"
+              required
+            />
+          </div>
+
+          {/* EMAIL */}
+          <div>
+            <label className="text-xs font-semibold text-[#5b4539]">Email Address</label>
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              className="w-full mt-1 p-3 bg-[#f7efe7] border border-[#d9c5b8] rounded-lg shadow-sm focus:ring-2 focus:ring-[#b08968] text-sm"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+
+          {/* PASSWORD */}
+          <div>
+            <label className="text-xs font-semibold text-[#5b4539]">Password</label>
+            <input
+              type="password"
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
+              className="w-full mt-1 p-3 bg-[#f7efe7] border border-[#d9c5b8] rounded-lg shadow-sm focus:ring-2 focus:ring-[#b08968] text-sm"
+              placeholder="Enter password"
+              required
+            />
+          </div>
+
+          {/* ADDRESS */}
+          <div>
+            <label className="text-xs font-semibold text-[#5b4539]">Address</label>
+            <input
+              type="text"
+              name="address"
+              value={formData.address}
+              onChange={handleChange}
+              className="w-full mt-1 p-3 bg-[#f7efe7] border border-[#d9c5b8] rounded-lg shadow-sm focus:ring-2 focus:ring-[#b08968] text-sm"
+              placeholder="Enter address"
+              required
+            />
+          </div>
+
+          {/* BUTTON */}
+          <button
+            type="submit"
+            className="w-full py-3 bg-gradient-to-r from-[#602716] via-[#a0765d] to-[#6b4f3f]
+            text-white rounded-lg font-medium text-sm
+            shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-95 transition-all"
+          >
+            Create Account
+          </button>
+
+        </form>
+
+        <p className="text-center mt-5 text-[#6b4f3f] text-sm">
+          Already have an account?{" "}
+          <Link to="/login" className="font-semibold hover:underline">
+            Login here
+          </Link>
+        </p>
+
+      </div>
+
+    </div>
+  );
+}
+
